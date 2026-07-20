@@ -16,7 +16,10 @@
           <div class="brand-sub">HL7v2 ADT &rarr; Zus Health's public FHIR relational schema &rarr; validated, deduped output</div>
         </div>
       </div>
-      <a class="repo-link" href="https://docs.zushealth.com/docs/data-dictionary" target="_blank" rel="noopener">Data Dictionary source ↗</a>
+      <div class="topbar-links">
+        <a class="repo-link" href="https://docs.zushealth.com/docs/data-dictionary" target="_blank" rel="noopener">Data Dictionary ↗</a>
+        <a class="repo-link" href="https://github.com/moongaz410/zus-health-demo" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </header>
 
@@ -36,10 +39,12 @@
       <div class="runbar-main">
         <div class="runbar-text">
           <strong>Run the integration pipeline.</strong> This executes the actual
-          <code>transform.py</code> from this repo in your browser — real Python via
+          <a href="https://github.com/moongaz410/zus-health-demo/blob/main/pipeline/transform.py" target="_blank" rel="noopener"><code>transform.py</code></a>
+          from this repo in your browser — real Python via
           <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a> — on the raw HL7 feeds
           (shown under Source Data). The Patient View, QA dashboard, and FHIR resources are generated live
-          from its output. <span class="runbar-hint">First run boots Python (~10s); re-runs are instant.</span>
+          from its output. <span class="runbar-hint">First run boots Python (~10s); re-runs are instant. View the exact source that runs:
+          <a href="https://github.com/moongaz410/zus-health-demo/blob/main/pipeline/transform.py" target="_blank" rel="noopener">transform.py ↗</a></span>
         </div>
         <button id="run-btn" class="run-btn">▶ Run pipeline</button>
       </div>

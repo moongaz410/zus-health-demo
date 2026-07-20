@@ -62,6 +62,7 @@ body {
   border-radius: 6px;
 }
 .repo-link:hover { background: rgba(255,255,255,0.08); }
+.topbar-links { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 24px; }
 
@@ -122,6 +123,8 @@ body {
   font-size: 12px;
 }
 .runbar-text a { color: var(--teal); }
+.runbar-text a code { color: var(--teal); cursor: pointer; }
+.runbar-text a:hover code { text-decoration: underline; }
 .run-btn {
   flex: none;
   appearance: none;
