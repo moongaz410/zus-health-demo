@@ -2,6 +2,8 @@
 
 A small working pipeline built against **Zus Health's publicly published [FHIR Relational Schema Data Dictionary](https://docs.zushealth.com/docs/data-dictionary)**, as a hands-on writing sample for the Staff Integrations Engineer application.
 
+**Live demo: https://zus-health-demo.vercel.app** — open the Source Data tab to see the raw HL7 input, then click **Run pipeline** to execute the actual `transform.py` in your browser (via Pyodide) and watch the other views generate from its output.
+
 Not affiliated with or endorsed by Zus Health. No real patient data — every HL7 message in `data/` is synthetic. No live Zus API, credentials, or private endpoints are used anywhere in this project; everything is built from what's publicly documented.
 
 ## Overview
