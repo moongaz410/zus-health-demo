@@ -1,0 +1,13 @@
+MSH|^~\&|ATHENA|DEMO_CLINIC|ZUSDEMO|ZUSDEMO|20260112070000||ADT^A08|MSG00001|P|2.5.1
+EVN|A08|20260112070000
+PID|1||UPID-DEMO-1001^^^ZUS^MR||Nguyen^Wren^A||19680304|F
+PV1|1|O|CLINIC^^^ATHENA||||1234^Rivera^Dana^^^MD
+DG1|1|ICD10|E11.9^Type 2 diabetes mellitus without complications^ICD10CM|Type 2 diabetes mellitus|20260112|A
+DG1|2|ICD10|I10^Essential (primary) hypertension^ICD10CM|Essential hypertension|20260112|A
+AL1|1|DA|7980^Penicillin^RXNORM|SV|Hives and difficulty breathing
+MSH|^~\&|ATHENA|DEMO_CLINIC|ZUSDEMO|ZUSDEMO|20260114150000||ADT^A08|MSG00006|P|2.5.1
+EVN|A08|20260114150000
+PID|1||UPID-DEMO-1004^^^ZUS^MR||Okonkwo^Adaeze^^^^||19870909|F
+PV1|1|O|CLINIC^^^ATHENA||||1234^Rivera^Dana^^^MD
+DG1|1|ICD10|J45.909^Unspecified asthma, uncomplicated^ICD10CM|Asthma|202601|A
+AL1|1|EA|DUST^House dust mite^DEMOALLERGENS|MO|Sneezing and congestion

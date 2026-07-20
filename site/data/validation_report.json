@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-07-20T14:18:31Z",
+  "as_of": "2026-01-14T15:00:00Z",
+  "freshness_threshold_hours": 24,
+  "records_processed": {
+    "condition": 7,
+    "allergy_intolerance": 6
+  },
+  "issue_count": {
+    "error": 2,
+    "warning": 5
+  },
+  "error_rate_pct": 15.4,
+  "duplicate_groups": 3,
+  "feeds": [
+    {
+      "source_name": "athenahealth",
+      "label": "EHR-style API feed",
+      "messages": 2,
+      "condition": 3,
+      "allergy_intolerance": 2,
+      "total": 5,
+      "last_received": "2026-01-14T15:00:00Z",
+      "latency_hours": 0.0,
+      "status": "ok"
+    },
+    {
+      "source_name": "regional_hie",
+      "label": "Regional HIE feed",
+      "messages": 4,
+      "condition": 4,
+      "allergy_intolerance": 4,
+      "total": 8,
+      "last_received": "2026-01-14T14:30:00Z",
+      "latency_hours": 0.5,
+      "status": "ok"
+    }
+  ],
+  "alerts": [
+    {
+      "severity": "error",
+      "message": "2 record(s) failed validation and were not accepted (15.4% of 13)"
+    },
+    {
+      "severity": "warning",
+      "message": "3 cross-feed duplicate group(s) awaiting reconciliation"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "table": "condition",
+      "record": "condition fc371590 (Tomas Whitfield)",
+      "message": "condition_code_coding.code is blank (DG1-3 had no code component)"
+    },
+    {
+      "severity": "error",
+      "table": "allergy_intolerance",
+      "record": "allergy_intolerance 717554f3 (Tomas Whitfield)",
+      "message": "allergy_intolerance_code_coding.code is blank (AL1-3 had no code component)"
+    },
+    {
+      "severity": "warning",
+      "table": "allergy_intolerance",
+      "record": "allergy_intolerance 717554f3 (Tomas Whitfield)",
+      "message": "AL1-4 severity code did not map to a documented criticality value"
+    },
+    {
+      "severity": "warning",
+      "table": "allergy_intolerance",
+      "record": "allergy_intolerance 717554f3 (Tomas Whitfield)",
+      "message": "AL1-2 allergen type did not map to a documented category value"
+    },
+    {
+      "severity": "warning",
+      "table": "condition",
+      "record": "condition for Wren Nguyen",
+      "message": "same condition code 'E11.9' received from 2 different feeds (athenahealth, regional_hie) -- likely duplicate, candidate for reconciliation"
+    },
+    {
+      "severity": "warning",
+      "table": "allergy_intolerance",
+      "record": "allergy_intolerance for Wren Nguyen",
+      "message": "same allergy_intolerance code '7980' received from 2 different feeds (athenahealth, regional_hie) -- likely duplicate, candidate for reconciliation"
+    },
+    {
+      "severity": "warning",
+      "table": "allergy_intolerance",
+      "record": "allergy_intolerance for Adaeze Okonkwo",
+      "message": "same allergy_intolerance code 'DUST' received from 2 different feeds (athenahealth, regional_hie) -- likely duplicate, candidate for reconciliation"
+    }
+  ]
+}

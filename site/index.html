@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schema-Conformant Integration Demo — built against Zus Health's public Data Dictionary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">ZH</span>
+        <div>
+          <div class="brand-title">Schema-Conformant Integration Demo</div>
+          <div class="brand-sub">HL7v2 ADT &rarr; Zus Health's public FHIR relational schema &rarr; validated, deduped output</div>
+        </div>
+      </div>
+      <a class="repo-link" href="https://docs.zushealth.com/docs/data-dictionary" target="_blank" rel="noopener">Data Dictionary source ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p>
+        This is a small demo pipeline: two synthetic HL7v2 ADT feeds (an EHR-style feed and a regional HIE feed)
+        are parsed and mapped field-for-field into the <code>condition</code> and <code>allergy_intolerance</code>
+        tables exactly as documented in Zus Health's public
+        <a href="https://docs.zushealth.com/docs/data-dictionary" target="_blank" rel="noopener">FHIR Relational Schema Data Dictionary</a>.
+        A validation pass then checks required fields and documented enumerations, and a duplicate-detection pass
+        flags records that arrived from more than one feed. All data below is synthetic — no real patients, no live Zus API calls.
+      </p>
+    </section>
+
+    <section class="runbar">
+      <div class="runbar-main">
+        <div class="runbar-text">
+          <strong>Run the integration pipeline.</strong> This executes the actual
+          <code>transform.py</code> from this repo in your browser — real Python via
+          <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a> — on the raw HL7 feeds
+          (shown under Source Data). The Patient View, QA dashboard, and FHIR resources are generated live
+          from its output. <span class="runbar-hint">First run boots Python (~10s); re-runs are instant.</span>
+        </div>
+        <button id="run-btn" class="run-btn">▶ Run pipeline</button>
+      </div>
+      <pre id="run-log" class="run-log" hidden></pre>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" role="tab" data-tab="source">Source Data</button>
+      <button class="tab" role="tab" data-tab="patients">Aggregated Patient View</button>
+      <button class="tab" role="tab" data-tab="qa">QA / Validation</button>
+      <button class="tab" role="tab" data-tab="fhir">FHIR Resources</button>
+    </nav>
+
+    <section class="section tab-panel" data-panel="patients">
+      <div id="patients" class="patients"></div>
+    </section>
+
+    <section class="section tab-panel" data-panel="qa">
+      <div id="qa-summary" class="qa-summary"></div>
+      <div id="qa-alerts" class="qa-alerts"></div>
+      <h3 class="qa-subhead">Feed health</h3>
+      <div id="qa-feeds"></div>
+      <h3 class="qa-subhead">Validation issues</h3>
+      <div id="qa-issues" class="qa-issues"></div>
+    </section>
+
+    <section class="section tab-panel" data-panel="fhir">
+      <p class="panel-note">
+        The relational rows in the other tabs each carry a conformant <strong>FHIR R4</strong> resource in their
+        <code>resource_json</code> column — exactly how Zus stores the full resource alongside the flattened columns.
+        These are generated from the same HL7v2 messages: <code>clinicalStatus</code> / <code>verificationStatus</code>
+        as CodeableConcepts, real code-system URIs (ICD-10-CM, SNOMED, RxNorm), <code>subject</code>/<code>patient</code>
+        references, and allergy <code>reaction.severity</code>.
+      </p>
+      <div id="fhir" class="fhir-resources"></div>
+    </section>
+
+    <section class="section tab-panel is-active" data-panel="source">
+      <p class="panel-note">
+        Exactly what the pipeline ingested — the raw synthetic HL7v2 ADT messages, before any mapping.
+        Each message is broken into its segments (<code>MSH</code> header, <code>PID</code> patient,
+        <code>DG1</code> diagnosis, <code>AL1</code> allergy). This is the input side of everything shown in the other tabs.
+      </p>
+      <div id="source" class="source-feeds"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built by Seth Gasiorowski as a working sample against Zus Health's published data dictionary. Not affiliated with or endorsed by Zus Health.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
