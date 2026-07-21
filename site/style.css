@@ -161,9 +161,20 @@ body {
   padding: 18px 4px;
 }
 .runbar-hint { display: block; margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+.runbar-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.runbar-foot strong { color: var(--teal); }
+.runbar.has-run { border-left-color: var(--ok); }
+.runbar.has-run .runbar-foot { display: none; }
+
 .empty-state {
   text-align: center;
-  padding: 40px 20px;
+  padding: 36px 20px;
   border: 1px dashed var(--border);
   border-radius: 10px;
   background: var(--card);
@@ -171,14 +182,68 @@ body {
   font-size: 13.5px;
 }
 .empty-state strong { color: var(--teal); font-weight: 700; }
+.empty-state-title {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+}
+.empty-run-btn {
+  appearance: none;
+  border: none;
+  background: var(--teal);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 16px;
+}
+.empty-run-btn:hover { background: #0b5d57; }
 
+/* --- Tab bar: input -> output flow --- */
 .tabs {
   display: flex;
-  gap: 4px;
+  align-items: flex-end;
+  gap: 10px;
   border-bottom: 2px solid var(--border);
   margin-bottom: 22px;
   flex-wrap: wrap;
 }
+.tab-group { display: flex; flex-direction: column; gap: 2px; }
+.tab-group-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 16px;
+}
+.tab-group-note {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 11px;
+}
+.tab-flow {
+  color: var(--border);
+  font-size: 18px;
+  padding-bottom: 10px;
+  user-select: none;
+}
+.tab-group-output { position: relative; padding-left: 10px; }
+.tab-group-output::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 6px;
+  border-left: 1px solid var(--border);
+}
+
 .tab {
   appearance: none;
   background: none;
@@ -191,9 +256,37 @@ body {
   cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 .tab:hover { color: var(--navy); }
 .tab.is-active { color: var(--navy); border-bottom-color: var(--teal); }
+
+/* Output tabs before the pipeline has run: clearly not ready yet. */
+.tab.is-pending { color: #9aa3b5; }
+.tab.is-pending:hover { color: var(--text-muted); }
+.tab.is-pending.is-active { color: var(--text-muted); border-bottom-color: #c3cad8; }
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid transparent;
+}
+.tab.is-pending .tab-badge {
+  background: none;
+  color: #b3bbc9;
+  border: 1px dashed #ccd3e0;
+}
 
 .tab-panel { display: none; }
 .tab-panel.is-active { display: block; }
